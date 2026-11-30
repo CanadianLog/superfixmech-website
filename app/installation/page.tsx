@@ -6,13 +6,13 @@ import { PageHero } from "@/components/sections/page-hero";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Section } from "@/components/ui/section";
-import { installationPages } from "@/lib/site-data";
+import { company, installationPages } from "@/lib/site-data";
 
 const summaryByInstallation: Record<string, string> = {
   "washer-installation":
     "Proper hookup, levelling, and leak testing so your new washer runs quietly and drains correctly from day one.",
   "dryer-installation":
-    "Safe venting, power/gas hookup, and load testing for new dryer installs, including dryer-vent checks.",
+    "Safe venting, electrical hookup, and load testing for new dryer installs, including dryer-vent checks.",
   "dishwasher-installation":
     "Water line, drain, and electrical hookup for new dishwashers, with a full cycle test before we leave.",
   "range-hood-installation":
@@ -34,6 +34,26 @@ export default function InstallationPage() {
         title="Appliance Installation Services"
         subtitle="Browse our installation categories and choose the appliance install you need."
       />
+      <Section className="pb-0 md:pb-0">
+        <Link
+          href="/dishwasher-microwave-installation"
+          className="mx-auto flex max-w-5xl flex-col items-start gap-3 rounded-2xl border border-[#d9b557] bg-[#f4c542] p-6 text-[#2f2512] transition hover:bg-[#e9b82f] md:flex-row md:items-center md:justify-between"
+        >
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.14em]">Flat-rate install</p>
+            <p className="mt-1 text-2xl font-extrabold">
+              Dishwasher or OTR microwave: ${company.installPrice} flat
+            </p>
+            <p className="mt-1 text-sm text-[#5f4714]">
+              Old unit out, new one in and tested
+              {company.installHaulAwayIncluded ? ", with haul-away included" : ""}.
+            </p>
+          </div>
+          <span className="rounded-full bg-[#2f2512] px-5 py-2.5 text-sm font-bold text-white">
+            See what&apos;s included →
+          </span>
+        </Link>
+      </Section>
       <Section>
         <div className="text-center">
           <Badge>Installation Catalog</Badge>
