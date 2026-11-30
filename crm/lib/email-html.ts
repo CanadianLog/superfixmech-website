@@ -1,6 +1,6 @@
 import "server-only";
 import { get, getSettings } from "./db";
-import { getAddress, getCustomer, getInvoice, invoicePayments, lineItems, rateFor } from "./data";
+import { getAddress, getCustomer, getInvoice, invoicePayments, invoiceWork, lineItems, rateFor } from "./data";
 import { helcimOnline } from "./helcim";
 import { addressLine, computeTotals, customerName, fmtDate, lineTotal, money, taxLabel } from "./format";
 
@@ -90,6 +90,18 @@ export function documentEmailHtml(opts: {
     .map((p) => row(`Paid ${esc(fmtDate(p.paid_on, { year: undefined }))}${p.method !== "other" ? ` (${esc(methodLabel(p.method))})` : ""}`, `−${money(p.amount_cents)}`))
     .join("");
 
+  const work = invoiceWork(inv.id);
+  const workBlock = work
+    ? `<tr><td style="padding:12px 28px 0">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f5f4;border-radius:10px"><tr><td style="padding:14px 16px">
+          <div style="font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:${MUTED}">Work performed</div>
+          ${work.title ? `<div style="font-size:14px;font-weight:700;color:${INK};margin-top:4px">${esc(work.title)}</div>` : ""}
+          ${work.appliance ? `<div style="font-size:13px;color:${MUTED};margin-top:2px">${esc(work.appliance)}</div>` : ""}
+          ${work.description ? `<div style="font-size:14px;line-height:20px;color:${INK};margin-top:6px;white-space:pre-line">${esc(work.description)}</div>` : ""}
+        </td></tr></table>
+      </td></tr>`
+    : "";
+
   const receiptBanner =
     opts.kind === "receipt" && payment
       ? `<tr><td style="padding:0 28px 8px">
@@ -154,6 +166,7 @@ export function documentEmailHtml(opts: {
             }
           </tr></table>
         </td></tr>
+        ${workBlock}
         <tr><td style="padding:16px 28px 0">
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
             <tr>

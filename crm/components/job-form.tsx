@@ -56,7 +56,7 @@ export function JobForm({
       <Card title="Job">
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Title" className="sm:col-span-2"><input className="input" name="title" defaultValue={job?.title} placeholder="e.g. Fridge not cooling" required /></Field>
-          <Field label="Description" className="sm:col-span-2"><textarea className="input" name="description" defaultValue={job?.description} placeholder="What the customer reported, symptoms, error codes…" /></Field>
+          <Field label="Description" className="sm:col-span-2" hint="Shown to the customer on the invoice and receipt as “Work performed”. Use Private notes for anything they shouldn’t see."><textarea className="input" name="description" defaultValue={job?.description} placeholder="What the customer reported, what you found and what you did…" /></Field>
           <Field label="Appliance type">
             <ApplianceSelect defaultValue={job?.appliance} />
           </Field>
