@@ -125,13 +125,24 @@ async function api<T>(method: "GET" | "POST", path: string, body?: unknown): Pro
     body: body ? JSON.stringify(body) : undefined,
     cache: "no-store",
   });
-  const json = (await res.json().catch(() => ({}))) as T & Fault;
+  const raw = await res.text().catch(() => "");
+  let json = {} as T & Fault;
+  try {
+    json = (raw ? JSON.parse(raw) : {}) as T & Fault;
+  } catch {
+    /* QuickBooks sometimes answers errors in XML or plain text */
+  }
   if (!res.ok || json.Fault) {
     const err = json.Fault?.Error?.[0];
     // intuit_tid identifies the request for Intuit support; keep it in the server log and the message.
     const tid = res.headers.get("intuit_tid") ?? "";
-    console.error(`[quickbooks] ${method} ${path.split("?")[0]} failed: ${res.status} ${JSON.stringify(json.Fault ?? {}).slice(0, 1000)} intuit_tid=${tid}`);
-    throw new QboError(`QuickBooks: ${err?.Detail || err?.Message || `${res.status} ${res.statusText}`}${tid ? ` (ref ${tid})` : ""}`);
+    const xmlMsg = raw.match(/<(?:Message|Detail)>([^<]+)</)?.[1];
+    console.error(`[quickbooks] ${method} ${path.split("?")[0]} (${c.env}) failed: ${res.status} ${raw.slice(0, 1000)} intuit_tid=${tid}`);
+    let msg = err?.Detail || err?.Message || xmlMsg || `${res.status} ${res.statusText}`;
+    if (res.status === 403) {
+      msg += `. QuickBooks refused access. Usually the Environment setting (${c.env === "sandbox" ? "Sandbox" : "Production"}) doesn't match your keys, or the person who connected isn't an admin of this QuickBooks company. Disconnect, check the keys and Environment, then connect again.`;
+    }
+    throw new QboError(`QuickBooks: ${msg}${tid ? ` (ref ${tid})` : ""}`);
   }
   return json;
 }
