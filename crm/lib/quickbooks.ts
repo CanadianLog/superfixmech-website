@@ -64,7 +64,9 @@ async function tokenRequest(body: Record<string, string>): Promise<TokenResponse
   });
   const json = (await res.json().catch(() => ({}))) as Partial<TokenResponse> & { error?: string; error_description?: string };
   if (!res.ok || !json.access_token) {
-    throw new QboError(`QuickBooks sign-in failed: ${json.error_description || json.error || res.statusText}`);
+    const tid = res.headers.get("intuit_tid") ?? "";
+    console.error(`[quickbooks] token request (${body.grant_type}) failed: ${res.status} ${json.error ?? ""} ${json.error_description ?? ""} intuit_tid=${tid}`);
+    throw new QboError(`QuickBooks sign-in failed: ${json.error_description || json.error || res.statusText}${tid ? ` (ref ${tid})` : ""}`);
   }
   return json as TokenResponse;
 }
@@ -126,7 +128,10 @@ async function api<T>(method: "GET" | "POST", path: string, body?: unknown): Pro
   const json = (await res.json().catch(() => ({}))) as T & Fault;
   if (!res.ok || json.Fault) {
     const err = json.Fault?.Error?.[0];
-    throw new QboError(`QuickBooks: ${err?.Detail || err?.Message || `${res.status} ${res.statusText}`}`);
+    // intuit_tid identifies the request for Intuit support; keep it in the server log and the message.
+    const tid = res.headers.get("intuit_tid") ?? "";
+    console.error(`[quickbooks] ${method} ${path.split("?")[0]} failed: ${res.status} ${JSON.stringify(json.Fault ?? {}).slice(0, 1000)} intuit_tid=${tid}`);
+    throw new QboError(`QuickBooks: ${err?.Detail || err?.Message || `${res.status} ${res.statusText}`}${tid ? ` (ref ${tid})` : ""}`);
   }
   return json;
 }
