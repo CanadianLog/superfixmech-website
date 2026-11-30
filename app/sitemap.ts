@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/online-booking",
     "/repair",
     "/installation",
+    "/dishwasher-microwave-installation",
     "/blog",
     "/warranty",
     "/refund-policy",

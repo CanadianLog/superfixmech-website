@@ -82,3 +82,30 @@ h4 {
 .brand-carousel-track:hover {
   animation-play-state: paused;
 }
+
+/*
+ * Mobile menu: the header is sticky, so a menu taller than the screen must scroll
+ * on its own. Height = screen minus the header (83px on phones, 99px on tablets)
+ * and, on phones, the sticky Call / Book Now bar (72px plus the home-indicator area).
+ * The vh line is a fallback for browsers without dvh.
+ */
+.mobile-menu-panel {
+  max-height: calc(100vh - 155px - env(safe-area-inset-bottom));
+  max-height: calc(100dvh - 155px - env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (min-width: 768px) {
+  .mobile-menu-panel {
+    max-height: calc(100vh - 99px);
+    max-height: calc(100dvh - 99px);
+  }
+}
+
+/* Booking popup: fit the visible screen, even with the phone's address bar showing. */
+.booking-dialog {
+  max-height: calc(100vh - 1.5rem);
+  max-height: calc(100dvh - 1.5rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+}
