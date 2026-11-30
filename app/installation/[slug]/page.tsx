@@ -100,8 +100,11 @@ const installationContent: Record<
   },
   "dishwasher-installation": {
     overview:
-      "Complete dishwasher installation in Ottawa, including water supply, drain, and electrical hookup, with a full cycle test before we leave to confirm proper fill, wash, and drain. Standard installs are $185 plus tax.",
+      `Complete dishwasher installation in Ottawa, including water supply, drain, and electrical hookup, with a full cycle test before we leave to confirm proper fill, wash, and drain. Standard installs are $${company.installPrice} plus tax.`,
     bullets: [
+      company.installHaulAwayIncluded
+        ? "Old dishwasher disconnected, removed and hauled away"
+        : "Old dishwasher disconnected and removed",
       "Water supply line connection",
       "Drain hose routing and connection",
       "Electrical hookup (hardwired or plug-in)",
@@ -137,7 +140,7 @@ const installationContent: Record<
     faq: [
       {
         question: "How much does dishwasher installation cost in Ottawa?",
-        answer: `A standard dishwasher installation is $${company.installPrice} plus tax. That covers connecting to your existing water shut-off, drain and electrical outlet. Extra plumbing or wiring, or hauling away the old unit, is quoted before we begin. We confirm the price before we start work.`,
+        answer: `A standard dishwasher installation is $${company.installPrice} plus tax. That covers removing your old dishwasher and connecting the new one to your existing water shut-off, drain and electrical outlet${company.installHaulAwayIncluded ? ", and we haul the old unit away at no extra charge" : ""}. Extra plumbing or wiring${company.installHaulAwayIncluded ? "" : ", or hauling away the old unit,"} is quoted before we begin. We confirm the price before we start work.`,
       },
       {
         question: "Can you install a dishwasher in a cabinet opening built for a different brand?",
@@ -158,7 +161,7 @@ const installationContent: Record<
   },
   "range-hood-installation": {
     overview:
-      "Range hood installation in Ottawa covering mounting, ducting, and electrical connection, with an airflow check to confirm proper ventilation for your kitchen. Standard installs are $185 plus tax.",
+      `Range hood installation in Ottawa covering mounting, ducting, and electrical connection, with an airflow check to confirm proper ventilation for your kitchen. Standard installs are $${company.installPrice} plus tax.`,
     bullets: [
       "Secure wall or under-cabinet mounting",
       "Ducted or ductless setup",
@@ -191,19 +194,21 @@ const installationContent: Record<
   },
   "otr-microwave-installation": {
     overview:
-      "Over-the-range (OTR) microwave installation in Ottawa, including secure mounting, venting, and electrical hookup, matched to your cabinet and range clearance for safe everyday use. Standard installs are $185 plus tax.",
+      `Over-the-range (OTR) microwave installation in Ottawa, including secure mounting, venting, and electrical hookup, matched to your cabinet and range clearance for safe everyday use. Standard installs are $${company.installPrice} plus tax.`,
     bullets: [
       "Secure wall/cabinet mounting bracket installation",
       "Venting (external exhaust or recirculating)",
       "Electrical hookup and outlet check",
       "Clearance check above the range for safe operation",
-      "Removal of old unit (on request)",
+      company.installHaulAwayIncluded
+        ? "Old microwave taken down and hauled away"
+        : "Removal of old unit (on request)",
     ],
     image: "/service-photos/otr-microwave-installation.jpg",
     faq: [
       {
         question: "How much does over-the-range microwave installation cost in Ottawa?",
-        answer: `A standard over-the-range microwave installation is $${company.installPrice} plus tax. That covers mounting and connecting to an existing outlet and venting. New ducting, new wiring or a new outlet is quoted before we begin. We confirm the price before we start work.`,
+        answer: `A standard over-the-range microwave installation is $${company.installPrice} plus tax. That covers taking down your old microwave and mounting and connecting the new one to an existing outlet and venting${company.installHaulAwayIncluded ? ", and we haul the old unit away at no extra charge" : ""}. New ducting, new wiring or a new outlet is quoted before we begin. We confirm the price before we start work.`,
       },
       {
         question: "Can you install an OTR microwave in the same spot as my old one?",

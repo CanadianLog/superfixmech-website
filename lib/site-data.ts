@@ -15,7 +15,9 @@ export const company = {
   /** Flat diagnostic fee in CAD, before tax. */
   diagnosticFee: 89,
   /** Flat price in CAD, before tax, for a standard dishwasher, range hood or OTR microwave install on existing connections. */
-  installPrice: 185,
+  installPrice: 195,
+  /** Whether hauling away the old unit is included in the flat-rate dishwasher and OTR microwave install. */
+  installHaulAwayIncluded: true,
   googleMaps: "https://maps.google.com/?cid=7860337456778361550",
   social: [
     "https://maps.google.com/?cid=7860337456778361550",
