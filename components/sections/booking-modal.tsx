@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { BookingRequestForm } from "@/components/sections/booking-request-form";
+import { lockPageScroll } from "@/lib/scroll-lock";
 import { company } from "@/lib/site-data";
 
 // Links to these pages open the booking form in a popup instead of navigating.
@@ -36,11 +37,10 @@ export function BookingModal() {
       if (event.key === "Escape") setOpen(false);
     }
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const unlockScroll = lockPageScroll();
     document.addEventListener("keydown", handleKey);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      unlockScroll();
       document.removeEventListener("keydown", handleKey);
     };
   }, [open]);
@@ -49,17 +49,17 @@ export function BookingModal() {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-3 md:p-6"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 px-3 pt-[calc(0.75rem+env(safe-area-inset-top))] pb-[calc(0.75rem+env(safe-area-inset-bottom))] md:p-6"
       onClick={() => setOpen(false)}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-label="Request an appointment"
-        className="relative flex max-h-[95vh] w-full max-w-xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
+        className="booking-dialog relative flex w-full max-w-xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-[#eedca7] bg-[#fff9e8] px-5 py-3">
+        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[#eedca7] bg-[#fff9e8] px-4 py-2.5 md:px-5">
           <p className="text-sm text-[#5f4714]">
             Prefer to call?{" "}
             <a href="tel:+16133667009" className="font-semibold underline">
@@ -70,12 +70,16 @@ export function BookingModal() {
             type="button"
             onClick={() => setOpen(false)}
             aria-label="Close"
-            className="flex h-9 w-9 items-center justify-center rounded-full text-2xl leading-none text-[#5f4714] transition hover:bg-[#f4e3b0]"
+            className="flex h-11 shrink-0 items-center gap-1.5 rounded-full border border-[#9b7a2d] bg-white px-4 text-sm font-bold text-[#2f2512] transition hover:bg-[#f4e3b0]"
           >
-            ×
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden>
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+            Close
           </button>
         </div>
-        <div className="overflow-y-auto">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
           <BookingRequestForm compact />
         </div>
       </div>
