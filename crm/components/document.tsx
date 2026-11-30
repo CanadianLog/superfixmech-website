@@ -12,6 +12,7 @@ export function DocumentView({
   taxRate,
   meta,
   message,
+  work,
   footer,
   children,
 }: {
@@ -24,6 +25,8 @@ export function DocumentView({
   taxRate: number;
   meta: [string, string][];
   message?: string;
+  /** The job's title, appliance and description, shown as "Work performed". */
+  work?: { title: string; appliance: string; description: string };
   footer?: React.ReactNode;
   children?: React.ReactNode;
 }) {
@@ -73,6 +76,15 @@ export function DocumentView({
         </section>
 
         {message && <p className="mt-6 whitespace-pre-line rounded-lg bg-stone-50 p-4 text-sm">{message}</p>}
+
+        {work && (
+          <section className="mt-6 rounded-lg bg-stone-50 p-4 text-sm">
+            <div className="label">Work performed</div>
+            {work.title && <div className="font-semibold text-stone-900">{work.title}</div>}
+            {work.appliance && <div className="text-stone-600">{work.appliance}</div>}
+            {work.description && <p className="mt-1 whitespace-pre-line text-stone-800">{work.description}</p>}
+          </section>
+        )}
 
         <table className="mt-8 w-full text-sm">
           <thead>

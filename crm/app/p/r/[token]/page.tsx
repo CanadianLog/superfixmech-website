@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { get, getSettings } from "@/lib/db";
-import { getCustomer, getInvoice, invoicePayments } from "@/lib/data";
+import { getCustomer, getInvoice, invoicePayments, invoiceWork } from "@/lib/data";
 import { customerName, fmtDate, money } from "@/lib/format";
 import { METHOD_LABEL } from "@/lib/messaging";
 import { PrintButton } from "@/components/forms";
@@ -23,6 +23,7 @@ export default async function ReceiptPage({ params }: { params: Promise<{ token:
   const paidUpTo = invoicePayments(inv.id).filter((x) => x.id <= p.id).reduce((sum, x) => sum + x.amount_cents, 0);
   const balance = Math.max(0, inv.total_cents - paidUpTo);
   const method = METHOD_LABEL[p.method] ?? p.method;
+  const work = invoiceWork(inv.id);
 
   return (
     <div className="mx-auto max-w-md px-4 py-10 print:p-0">
@@ -52,6 +53,15 @@ export default async function ReceiptPage({ params }: { params: Promise<{ token:
           <Row k="Balance remaining" v={<b className={balance > 0 ? "text-rose-700" : "text-emerald-700"}>{money(balance)}</b>} />
           {s.tax_number && <Row k="HST/GST #" v={s.tax_number} />}
         </dl>
+
+        {work && (
+          <section className="mt-6 rounded-lg bg-stone-50 p-4 text-sm">
+            <div className="label">Work performed</div>
+            {work.title && <div className="font-semibold text-stone-900">{work.title}</div>}
+            {work.appliance && <div className="text-stone-600">{work.appliance}</div>}
+            {work.description && <p className="mt-1 whitespace-pre-line text-stone-800">{work.description}</p>}
+          </section>
+        )}
 
         <div className="no-print mt-8 flex flex-wrap justify-between gap-2">
           <a className="btn-ghost" href={`/p/i/${inv.token}`}>View invoice</a>

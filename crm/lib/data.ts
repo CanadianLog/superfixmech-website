@@ -403,3 +403,31 @@ export function spendBySupplier(from: string, to: string): { supplier: string; c
     to,
   );
 }
+
+/**
+ * The job details shown on an invoice/receipt: the job description (and title and appliance).
+ * Read live from the job, so editing the job updates invoices already sent.
+ */
+export function invoiceWork(invoiceId: number): { title: string; appliance: string; description: string } | undefined {
+  const j = get<{ title: string; description: string; appliance: string; brand: string; model: string; serial: string }>(
+    "SELECT j.title, j.description, j.appliance, j.brand, j.model, j.serial FROM invoices i JOIN jobs j ON j.id = i.job_id WHERE i.id = ?",
+    invoiceId,
+  );
+  if (!j) return undefined;
+  const items = lineItems("invoice", invoiceId);
+  const itemText = new Set(items.flatMap((i) => [i.name, ...i.description.split(/\r?\n/)]).map((t) => t.trim().toLowerCase()).filter(Boolean));
+  const descLines = j.description.split(/\r?\n/).map((t) => t.trim()).filter(Boolean);
+  // Imported jobs already turned each description line into a line item; don't print it twice.
+  const description = descLines.length && descLines.every((l) => itemText.has(l.toLowerCase())) ? "" : j.description.trim();
+  const appliance = [
+    [j.brand, j.appliance].filter(Boolean).join(" "),
+    j.model && `Model ${j.model}`,
+    j.serial && `Serial ${j.serial}`,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  // A title that's just the first line of the description adds nothing.
+  const title = j.title.trim() && j.title.trim() !== descLines[0] ? j.title.trim() : "";
+  if (!description && !appliance && !title) return undefined;
+  return { title, appliance, description };
+}

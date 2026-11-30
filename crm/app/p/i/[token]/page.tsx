@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { get, getSettings } from "@/lib/db";
-import { getAddress, getCustomer, getInvoice, invoicePayments, lineItems, rateFor } from "@/lib/data";
+import { getAddress, getCustomer, getInvoice, invoicePayments, invoiceWork, lineItems, rateFor } from "@/lib/data";
 import { fmtDate, money } from "@/lib/format";
 import { DocumentView } from "@/components/document";
 import { PrintButton } from "@/components/forms";
@@ -31,6 +31,7 @@ export default async function InvoicePortal({ params }: { params: Promise<{ toke
       items={lineItems("invoice", inv.id)}
       taxRate={rateFor("invoice", inv.id)}
       meta={[["Issued", fmtDate(inv.issued_on)], ["Due", fmtDate(inv.due_on)]]}
+      work={invoiceWork(inv.id)}
       footer={
         <>
           {payments.map((p) => (
