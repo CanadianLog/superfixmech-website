@@ -1,4 +1,5 @@
 import { GoogleReviews } from "@/components/sections/google-reviews";
+import { HomestarsReviews } from "@/components/sections/homestars-reviews";
 import Image from "next/image";
 import Link from "next/link";
 import { BrandStrip } from "@/components/layout/brand-strip";
@@ -240,6 +241,7 @@ export function HomeSections() {
           </h2>
         </div>
         <GoogleReviews />
+        <HomestarsReviews />
       </Section>
 
       <Section className="bg-[#f4c542] py-9 text-[#2f2512] md:py-16">
