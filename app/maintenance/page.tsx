@@ -22,8 +22,8 @@ export default function MaintenancePage() {
       <Section>
         <div className="mb-8 overflow-hidden rounded-2xl border border-[#f1dfab]">
           <Image
-            src="/stock/kitchen.jpg"
-            alt="Appliance maintenance stock"
+            src="/service-photos/fridge-repair.jpg"
+            alt="Fridge evaporator coils exposed during a service visit"
             width={1400}
             height={933}
             className="h-[260px] w-full object-cover md:h-[320px]"

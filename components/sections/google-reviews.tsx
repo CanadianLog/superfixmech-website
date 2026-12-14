@@ -8,7 +8,7 @@ type Data = { name: string; rating: number | null; count: number; url: string; r
 
 function Stars({ value, size = 16 }: { value: number; size?: number }) {
   return (
-    <span className="inline-flex" aria-label={`${value} out of 5 stars`}>
+    <span className="inline-flex" role="img" aria-label={`${value} out of 5 stars`}>
       {[1, 2, 3, 4, 5].map((i) => (
         <svg key={i} width={size} height={size} viewBox="0 0 24 24" aria-hidden className={i <= Math.round(value) ? "text-[#f4b400]" : "text-[#e5dcc4]"} fill="currentColor">
           <path d="M12 17.3l-6.2 3.7 1.6-7-5.4-4.7 7.1-.6L12 2l2.8 6.7 7.1.6-5.4 4.7 1.6 7z" />
@@ -49,7 +49,7 @@ function ReviewCard({ r }: { r: Review }) {
           ) : (
             <span className="block truncate font-bold text-[#2f2512]">{r.author}</span>
           )}
-          <span className="text-xs text-[#9a8250]">{r.when}</span>
+          <span className="text-xs text-[#7a5d1f]">{r.when}</span>
         </div>
         <span className="ml-auto shrink-0">
           <GoogleG />

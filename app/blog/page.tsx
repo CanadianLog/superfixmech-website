@@ -27,7 +27,7 @@ export default function BlogPage() {
               href={`/blog/${article.slug}`}
               className="group rounded-2xl border border-[#ead8a4] bg-[#fffdf6] p-6 transition hover:border-[#d9b557] hover:shadow-md"
             >
-              <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#9b7a2d]">
+              <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#7a5d1f]">
                 {article.readMinutes} min read
               </p>
               <h2 className="mt-2 text-xl font-bold text-[#3b2b0f] group-hover:text-[#5f4714]">

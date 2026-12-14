@@ -73,6 +73,7 @@ export function SiteFooter() {
             <ul className="space-y-2.5 text-sm text-[#5f4714]">
               <li><Link className="hover:underline" href="/about">About</Link></li>
               <li><Link className="hover:underline" href="/blog">Blog</Link></li>
+              <li><Link className="hover:underline" href="/our-work">Our Work</Link></li>
               {serviceAreaPages.map((area) => (
                 <li key={area.slug}>
                   <Link className="hover:underline" href={`/service-areas/${area.slug}`}>
@@ -95,6 +96,17 @@ export function SiteFooter() {
               <CookieSettingsButton />
             </ul>
           </div>
+        </Container>
+        <Container className="mt-10 border-t border-[#d9b557] pt-6 text-xs leading-5 text-[#5f4714]">
+          <p>
+            © {new Date().getFullYear()} {company.legalName} · {company.address.streetAddress},{" "}
+            {company.address.locality}, {company.address.region} · {company.phone}
+          </p>
+          <p className="mt-2">
+            Brand names and logos are trademarks of their respective owners, shown only to identify the
+            brands we service. SuperFix Mechanical is an independent repair company and is not affiliated
+            with or authorized by any appliance manufacturer.
+          </p>
         </Container>
       </div>
     </footer>

@@ -3,16 +3,16 @@ import { Section } from "@/components/ui/section";
 
 const items = [
   {
-    title: "Certified Technicians",
-    text: "Experienced professionals handling appliances with proven workflows.",
+    title: "Experienced Technician",
+    text: "Five years of hands-on appliance repair in Ottawa homes.",
   },
   {
-    title: "Satisfaction Guaranteed",
-    text: "We prioritize transparency and quality service on each visit.",
+    title: "Upfront Quotes",
+    text: "You approve the price before any repair work begins.",
   },
   {
-    title: "Parts & Labour Warranty",
-    text: "Coverage details are explained clearly before and after service.",
+    title: "30-Day Warranty",
+    text: "Every repair is covered for 30 days on parts and labour.",
   },
   {
     title: "Professional Service",

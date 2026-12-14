@@ -22,7 +22,7 @@ export default function NotFound() {
     <main>
       <Section className="py-20 text-center md:py-28">
         <div className="mx-auto max-w-2xl">
-          <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#9b7a2d]">Error 404</p>
+          <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#7a5d1f]">Error 404</p>
           <h1 className="mt-3 text-4xl font-extrabold text-[#3b2b0f] md:text-5xl">
             Sorry, we couldn&apos;t find that page
           </h1>

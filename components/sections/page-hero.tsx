@@ -41,12 +41,8 @@ export function PageHero({
           playsInline
           className="absolute inset-0 h-full w-full object-cover opacity-40"
         >
-          {/* Served from this site; the Framer copy is only a fallback now that the Framer site is gone. */}
+          {/* Served from this site only; no third-party copies. */}
           <source src="/hero-video.mp4" type="video/mp4" />
-          <source
-            src="https://framerusercontent.com/assets/Y0KHvF7TN2xrIaZjaq5VPPdmbo.mp4"
-            type="video/mp4"
-          />
         </video>
         <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/20 to-black/65" />
         <Container className="relative z-10 flex h-full flex-col items-center justify-center pt-24 pb-10 text-center text-white md:pt-28 md:pb-14 lg:pt-36 lg:translate-y-[6vh]">
@@ -70,7 +66,7 @@ export function PageHero({
     return (
       <section className="relative overflow-hidden bg-[#5f4714]">
         <div className="absolute inset-0 opacity-35">
-          <Image src="/stock/banner-generic.jpg" alt="" fill className="object-cover" priority />
+          <Image src="/service-photos/range-hood-installation.jpg" alt="" fill className="object-cover" priority />
         </div>
         <Container className="relative z-10 py-16 text-center text-white md:py-24">
           <h1 className="text-3xl font-extrabold tracking-tight md:text-5xl">{title}</h1>

@@ -40,7 +40,7 @@ export const serviceContent: Record<string, RepairContent> = {
         heading: "What usually causes fridge problems",
         points: [
           "Warm fridge, cold freezer: a failed evaporator fan or a defrost fault that lets frost block the airflow between the two compartments.",
-          "Warm everywhere: dirty condenser coils, a failed condenser fan, a bad start relay, or a compressor that no longer runs.",
+          "Warm everywhere: dirty condenser coils, a failed condenser fan, a bad start relay, or a compressor that no longer runs (compressor and refrigerant faults are sealed-system work, which we do not do).",
           "Water on the floor or under the crisper drawers: a frozen or clogged defrost drain, or a leaking water line to the ice maker.",
           "Ice maker not producing: a failed water inlet valve, a frozen fill tube, or the ice maker module itself.",
           "Frost or sweating around the door: a torn or flattened door gasket that no longer seals.",
@@ -77,6 +77,11 @@ export const serviceContent: Record<string, RepairContent> = {
       {
         question: "How much does a fridge repair cost in Ottawa?",
         answer: `The diagnostic fee is ${fee}. The repair price depends on which part failed, so the technician gives you a quote after finding the fault and before starting any work.`,
+      },
+      {
+        question: "Do you repair sealed-system problems like refrigerant leaks or a failed compressor?",
+        answer:
+          "No. We do not do sealed-system work, which means anything that opens the refrigerant lines, such as recharging, leak repair or replacing a compressor or evaporator. We repair fans, defrost parts, relays, controls, gaskets, ice makers and water valves. If our diagnosis finds a sealed-system fault, we tell you so you can decide whether to call a refrigeration specialist or replace the fridge.",
       },
     ],
   },

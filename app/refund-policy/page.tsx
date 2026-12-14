@@ -12,7 +12,7 @@ export default function RefundPolicyPage() {
     <main>
       <PolicyContent
         title="Refund Policy"
-        intro="This policy explains how refunds work for parts and service charges at SuperFix Mechanical."
+        intro="This policy explains how refunds work for parts and service charges at SuperFix Mechanical. Nothing in this policy limits your rights under Ontario's Consumer Protection Act, 2002."
         sections={[
           {
             heading: "Parts Sales",

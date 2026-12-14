@@ -13,14 +13,14 @@ import { serviceAreaPages } from "@/lib/service-areas";
 import { company, servicePages } from "@/lib/site-data";
 
 const mediaByService: Record<string, string> = {
-  "fridge-repair": "/appliance-photos/fridge.png",
-  "dishwasher-repair": "/appliance-photos/dishwasher.png",
-  "cooktop-repair": "/appliance-photos/cooktop.png",
-  "range-hood-repair": "/appliance-photos/range-hood.png",
-  "washer-repair": "/appliance-photos/washer.png",
-  "dryer-repair": "/appliance-photos/dryer.png",
-  "microwave-repair": "/appliance-photos/microwave.png",
-  "oven-repair": "/appliance-photos/oven.png",
+  "fridge-repair": "/service-photos/fridge-repair.jpg",
+  "dishwasher-repair": "/service-photos/dishwasher-repair.jpg",
+  "cooktop-repair": "/service-photos/cooktop-repair.jpg",
+  "range-hood-repair": "/service-photos/range-hood-repair.jpg",
+  "washer-repair": "/service-photos/washer-repair.jpg",
+  "dryer-repair": "/service-photos/dryer-repair.jpg",
+  "microwave-repair": "/service-photos/microwave-repair.jpg",
+  "oven-repair": "/service-photos/oven-repair.jpg",
 };
 
 const values = [
@@ -102,7 +102,7 @@ export function HomeSections() {
       <section className="flex min-h-[calc(66vh-var(--site-header-h))] min-h-[calc(66svh-var(--site-header-h))] flex-col md:min-h-[calc(100vh-var(--site-header-h))] md:min-h-[calc(100svh-var(--site-header-h))]">
         <PageHero
           title="Ottawa Appliance Repair Experts"
-          subtitle="Same-day home appliance repair by certified technicians. Fast, affordable, professional and insured."
+          subtitle="Home appliance repair by an experienced local technician, with same-day appointments often available. Fast, affordable, professional and insured."
           mode="video"
           showCta
           className="flex-1"
@@ -117,10 +117,10 @@ export function HomeSections() {
           <h2 className="mt-3 text-3xl font-extrabold text-[#3b2b0f] md:mt-4 md:text-5xl">Appliance Service</h2>
           <p className="mx-auto mt-3 hidden max-w-2xl text-sm leading-7 text-[#7e6b45] sm:block md:mt-4 md:text-base">
             Specialized repair services across kitchen and laundry appliances. Fast diagnostics,
-            certified technicians, and clear upfront communication.
+            an experienced technician, and clear upfront communication.
           </p>
           <p className="mx-auto mt-2 max-w-xs text-sm text-[#7e6b45] sm:hidden">
-            Same-day diagnostics. Certified techs. Clear quote first.
+            Same-day visits often available. Clear quote first.
           </p>
         </div>
         <div className="mt-6 grid grid-cols-3 gap-2.5 sm:mt-10 sm:grid-cols-2 sm:gap-6 xl:grid-cols-4">
@@ -137,7 +137,7 @@ export function HomeSections() {
                   width={900}
                   height={900}
                   sizes="(min-width: 1280px) 22vw, (min-width: 640px) 45vw, 30vw"
-                  className="h-full w-full object-contain drop-shadow-[0_10px_10px_rgba(59,43,15,0.18)] transition-transform duration-300 group-hover:scale-105 sm:drop-shadow-[0_18px_18px_rgba(59,43,15,0.18)]"
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
               </div>
               <div className="flex flex-1 flex-col items-center justify-center px-1.5 py-2 text-center sm:items-start sm:space-y-3 sm:p-5 sm:text-left">
@@ -146,8 +146,8 @@ export function HomeSections() {
                   <span className="hidden sm:inline"> Repair</span>
                 </h3>
                 <ul className="hidden space-y-1 text-xs text-[#7e6b45] sm:block">
-                  <li>• Same-day diagnostics</li>
-                  <li>• Certified appliance techs</li>
+                  <li>• Same-day visits, when available</li>
+                  <li>• 5 years of repair experience</li>
                   <li>• Clear quote before repair</li>
                 </ul>
                 <span className="hidden rounded-full border border-[#e8c96b] bg-[#fff8df] px-4 py-2 text-sm font-semibold text-[#5f4714] transition group-hover:border-[#5f4714] group-hover:bg-[#f4c542] group-hover:text-[#2f2512] sm:inline-flex">
