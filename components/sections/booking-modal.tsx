@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BookingRequestForm } from "@/components/sections/booking-request-form";
 import { lockPageScroll } from "@/lib/scroll-lock";
 import { company } from "@/lib/site-data";
@@ -12,6 +12,8 @@ const POPUP_PATHS = new Set(["/online-booking", "/contact"]);
 
 export function BookingModal() {
   const [open, setOpen] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     function handleClick(event: MouseEvent) {
@@ -37,11 +39,36 @@ export function BookingModal() {
       if (event.key === "Escape") setOpen(false);
     }
 
+    // Keyboard users: focus starts in the popup, Tab stays inside it, and
+    // focus returns to the button that opened it when it closes.
+    const opener = document.activeElement as HTMLElement | null;
+    closeRef.current?.focus();
+
+    function trapTab(event: KeyboardEvent) {
+      if (event.key !== "Tab" || !dialogRef.current) return;
+      const focusable = dialogRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]):not([tabindex="-1"]), select, textarea, [tabindex]:not([tabindex="-1"])',
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+
     const unlockScroll = lockPageScroll();
     document.addEventListener("keydown", handleKey);
+    document.addEventListener("keydown", trapTab);
     return () => {
       unlockScroll();
       document.removeEventListener("keydown", handleKey);
+      document.removeEventListener("keydown", trapTab);
+      opener?.focus?.();
     };
   }, [open]);
 
@@ -53,6 +80,7 @@ export function BookingModal() {
       onClick={() => setOpen(false)}
     >
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-label="Request an appointment"
@@ -67,6 +95,7 @@ export function BookingModal() {
             </a>
           </p>
           <button
+            ref={closeRef}
             type="button"
             onClick={() => setOpen(false)}
             aria-label="Close"

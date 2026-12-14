@@ -12,7 +12,7 @@ import { servicePages } from "@/lib/site-data";
 export const metadata: Metadata = {
   title: "Appliance Repair Ottawa | SuperFix Mechanical",
   description:
-    "Browse appliance repair services in Ottawa — fridges, dishwashers, cooktops, range hoods, washers, dryers, microwaves, and ovens. Same-day service available.",
+    "Browse appliance repair services in Ottawa — fridges, dishwashers, cooktops, range hoods, washers, dryers, microwaves, and ovens. Same-day appointments often available.",
 };
 
 const mediaByService: Record<string, string> = {

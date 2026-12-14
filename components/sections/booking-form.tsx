@@ -226,7 +226,7 @@ export function BookingForm() {
             onChange={(event) => setForm((prev) => ({ ...prev, message: event.target.value }))}
             rows={4}
             placeholder="Any details about the issue, preferred times, or special instructions..."
-            className="mt-2 w-full rounded-xl border border-[#f1dfab] bg-white px-3 py-3 text-sm outline-none transition focus:border-[#d6a52d] placeholder:text-[#9a8457]"
+            className="mt-2 w-full rounded-xl border border-[#f1dfab] bg-white px-3 py-3 text-sm outline-none transition focus:border-[#d6a52d] placeholder:text-[#7a5d1f]"
           />
         </label>
 

@@ -45,16 +45,26 @@ export default async function ArticlePage({ params }: Props) {
       />
       <Section className="py-12 md:py-16">
         <article className="mx-auto max-w-3xl">
-          <Link href="/blog" className="text-sm font-semibold text-[#9b7a2d] hover:underline">
+          <Link href="/blog" className="text-sm font-semibold text-[#7a5d1f] hover:underline">
             ← All guides
           </Link>
           <h1 className="mt-4 text-3xl font-extrabold leading-tight text-[#3b2b0f] md:text-4xl">
             {article.title}
           </h1>
-          <p className="mt-3 text-sm text-[#9b7a2d]">
+          <p className="mt-3 text-sm text-[#7a5d1f]">
             By the SuperFix Mechanical team · {article.readMinutes} min read
           </p>
           <p className="mt-6 text-base leading-7 text-[#5f4714]">{article.intro}</p>
+
+          <aside
+            aria-label="Safety notice"
+            className="mt-6 rounded-xl border border-[#e8c96b] bg-[#fff7da] px-4 py-3 text-sm leading-6 text-[#5f4714]"
+          >
+            <strong className="text-[#3b2b0f]">Safety first:</strong> this guide is general information,
+            not advice for your specific appliance. Unplug the appliance or switch off its breaker before
+            checking anything, and turn off the water for anything that connects to it. Gas appliances must
+            only be serviced by a licensed gas technician. If you&apos;re unsure, stop and call a professional.
+          </aside>
 
           <div className="mt-8 space-y-8">
             {article.sections.map((section) => (

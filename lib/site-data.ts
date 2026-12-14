@@ -68,10 +68,12 @@ export const installationPages = [
 ];
 
 export const legalPages = [
+  { href: "/terms-of-service", label: "Terms of Service" },
   { href: "/privacy-policy", label: "Privacy Policy" },
   { href: "/warranty", label: "Warranty Policy" },
-  { href: "/terms-and-condition", label: "Terms & Condition" },
   { href: "/refund-policy", label: "Refund Policy" },
+  { href: "/terms-and-condition", label: "SMS Terms" },
+  { href: "/accessibility", label: "Accessibility" },
 ];
 
 export const brandNames = [

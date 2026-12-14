@@ -2,7 +2,7 @@ import { homestars } from "@/lib/homestars";
 
 function Stars({ value }: { value: number }) {
   return (
-    <span className="inline-flex" aria-label={`${value} out of 5 stars`}>
+    <span className="inline-flex" role="img" aria-label={`${value} out of 5 stars`}>
       {[1, 2, 3, 4, 5].map((i) => (
         <svg key={i} width={16} height={16} viewBox="0 0 24 24" aria-hidden className={i <= Math.round(value) ? "text-[#f4b400]" : "text-[#e5dcc4]"} fill="currentColor">
           <path d="M12 17.3l-6.2 3.7 1.6-7-5.4-4.7 7.1-.6L12 2l2.8 6.7 7.1.6-5.4 4.7 1.6 7z" />
@@ -42,7 +42,7 @@ export function HomestarsReviews() {
                   {r.author}
                   {r.location ? <span className="font-normal text-[#7e6b45]">, {r.location}</span> : null}
                 </span>
-                <span className="text-xs text-[#9a8250]">
+                <span className="text-xs text-[#7a5d1f]">
                   {r.job} · {dateFormat.format(new Date(r.date))}
                 </span>
               </div>

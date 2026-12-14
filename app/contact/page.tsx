@@ -57,7 +57,7 @@ export default function ContactPage() {
                   </svg>
                 </span>
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#9b7a2d]">
+                  <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#7a5d1f]">
                     {item.label}
                   </p>
                   <a

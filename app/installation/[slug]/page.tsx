@@ -280,6 +280,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: installationContent[slug]?.metaTitle ?? `${installation.name} Ottawa | SuperFix Mechanical`,
-    description: installationContent[slug]?.metaDescription ?? `Professional ${installation.name.toLowerCase()} in Ottawa. Certified technicians, safe hookup, and full testing on every install. Call 613-366-7009 to book.`,
+    description: installationContent[slug]?.metaDescription ?? `Professional ${installation.name.toLowerCase()} in Ottawa. A certified technician, safe hookup, and full testing on every install. Call 613-366-7009 to book.`,
   };
 }

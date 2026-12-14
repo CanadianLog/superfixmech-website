@@ -41,12 +41,8 @@ export function PageHero({
           playsInline
           className="absolute inset-0 h-full w-full object-cover opacity-40"
         >
-          {/* Served from this site; the Framer copy is only a fallback now that the Framer site is gone. */}
+          {/* Served from this site only; no third-party copies. */}
           <source src="/hero-video.mp4" type="video/mp4" />
-          <source
-            src="https://framerusercontent.com/assets/Y0KHvF7TN2xrIaZjaq5VPPdmbo.mp4"
-            type="video/mp4"
-          />
         </video>
         <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/20 to-black/65" />
         <Container className="relative z-10 flex h-full flex-col items-center justify-center pt-24 pb-10 text-center text-white md:pt-28 md:pb-14 lg:pt-36 lg:translate-y-[6vh]">

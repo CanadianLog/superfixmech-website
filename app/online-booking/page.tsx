@@ -11,7 +11,7 @@ import { company, servicePages } from "@/lib/site-data";
 export const metadata: Metadata = {
   title: "Book a Service Appointment | SuperFix Mechanical",
   description:
-    "Book appliance repair service in Ottawa online. Tell us about your issue and we'll confirm a time — fast, same-day appointments available.",
+    "Book appliance repair service in Ottawa online. Tell us about your issue and we'll confirm a time — same-day appointments are often available.",
 };
 
 const steps = [

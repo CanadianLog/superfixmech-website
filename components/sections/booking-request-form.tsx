@@ -196,6 +196,20 @@ export function BookingRequestForm({ compact = false }: { compact?: boolean }) {
         </p>
       )}
 
+      <p className="text-xs leading-5 text-[#5f4714]">
+        By sending this request, you agree that SuperFix Mechanical may call, text or email you about this
+        appointment, including confirmations, reminders and your invoice. Message and data rates may apply;
+        reply STOP to opt out of texts. See our{" "}
+        <a href="/privacy-policy" className="font-semibold underline">
+          Privacy Policy
+        </a>{" "}
+        and{" "}
+        <a href="/terms-and-condition" className="font-semibold underline">
+          SMS Terms
+        </a>
+        .
+      </p>
+
       <button
         type="submit"
         disabled={sending}
@@ -203,7 +217,7 @@ export function BookingRequestForm({ compact = false }: { compact?: boolean }) {
       >
         {sending ? "Sending…" : "Request appointment"}
       </button>
-      <p className="text-center text-xs text-[#9a8250]">
+      <p className="text-center text-xs text-[#7a5d1f]">
         We&apos;ll call or text to confirm your time. Prefer to talk now?{" "}
         <a href="tel:+16133667009" className="font-semibold underline">
           {company.phone}

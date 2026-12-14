@@ -8,7 +8,7 @@ type CtaBandProps = {
 
 export function CtaBand({
   title = "Ready to Fix Your Appliance Issue?",
-  subtitle = "Book with confidence. Certified technicians. Guaranteed results.",
+  subtitle = "Book with confidence. Upfront quotes and a 30-day warranty on parts and labour.",
 }: CtaBandProps) {
   return (
     <Section className="bg-[#fff7da] py-16 text-center text-[#3b2b0f] md:py-20">
