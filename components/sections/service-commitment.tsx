@@ -3,8 +3,8 @@ import { Section } from "@/components/ui/section";
 
 const items = [
   {
-    title: "Certified Technician",
-    text: "A certified appliance technician with years of hands-on repair experience.",
+    title: "Experienced Technician",
+    text: "Five years of hands-on appliance repair in Ottawa homes.",
   },
   {
     title: "Upfront Quotes",

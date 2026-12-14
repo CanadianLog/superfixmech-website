@@ -102,7 +102,7 @@ export function HomeSections() {
       <section className="flex min-h-[calc(66vh-var(--site-header-h))] min-h-[calc(66svh-var(--site-header-h))] flex-col md:min-h-[calc(100vh-var(--site-header-h))] md:min-h-[calc(100svh-var(--site-header-h))]">
         <PageHero
           title="Ottawa Appliance Repair Experts"
-          subtitle="Home appliance repair by a certified technician, with same-day appointments often available. Fast, affordable, professional and insured."
+          subtitle="Home appliance repair by an experienced local technician, with same-day appointments often available. Fast, affordable, professional and insured."
           mode="video"
           showCta
           className="flex-1"
@@ -117,10 +117,10 @@ export function HomeSections() {
           <h2 className="mt-3 text-3xl font-extrabold text-[#3b2b0f] md:mt-4 md:text-5xl">Appliance Service</h2>
           <p className="mx-auto mt-3 hidden max-w-2xl text-sm leading-7 text-[#7e6b45] sm:block md:mt-4 md:text-base">
             Specialized repair services across kitchen and laundry appliances. Fast diagnostics,
-            a certified technician, and clear upfront communication.
+            an experienced technician, and clear upfront communication.
           </p>
           <p className="mx-auto mt-2 max-w-xs text-sm text-[#7e6b45] sm:hidden">
-            Same-day visits often available. Certified tech. Clear quote first.
+            Same-day visits often available. Clear quote first.
           </p>
         </div>
         <div className="mt-6 grid grid-cols-3 gap-2.5 sm:mt-10 sm:grid-cols-2 sm:gap-6 xl:grid-cols-4">
@@ -147,7 +147,7 @@ export function HomeSections() {
                 </h3>
                 <ul className="hidden space-y-1 text-xs text-[#7e6b45] sm:block">
                   <li>• Same-day visits, when available</li>
-                  <li>• Certified appliance technician</li>
+                  <li>• 5 years of repair experience</li>
                   <li>• Clear quote before repair</li>
                 </ul>
                 <span className="hidden rounded-full border border-[#e8c96b] bg-[#fff8df] px-4 py-2 text-sm font-semibold text-[#5f4714] transition group-hover:border-[#5f4714] group-hover:bg-[#f4c542] group-hover:text-[#2f2512] sm:inline-flex">

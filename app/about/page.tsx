@@ -13,7 +13,7 @@ import { servicePages } from "@/lib/site-data";
 export const metadata: Metadata = {
   title: "About SuperFix Mechanical | Ottawa Appliance Repair",
   description:
-    "Family-owned Ottawa appliance repair with 5 years of experience and a certified technician. Honest pricing, clear quotes, 30-day repair warranty.",
+    "Family-owned Ottawa appliance repair with 5 years of hands-on experience. Honest pricing, clear quotes, 30-day repair warranty.",
 };
 
 export default function AboutPage() {
@@ -47,7 +47,7 @@ export default function AboutPage() {
             <p className="mt-4 text-sm leading-7 text-[#7e6b45]">
               SuperFix Mechanical is a family owned appliance repair company based at 200 Bay
               Street in Ottawa. Our owner and lead technician has been repairing home appliances
-              for 5 years and is a certified appliance technician. Every repair is handled
+              for 5 years. Every repair is handled
               by a technician who has diagnosed and fixed these same problems in Ottawa homes
               many times before.
             </p>
@@ -73,19 +73,19 @@ export default function AboutPage() {
       <Section className="bg-[#fffdf5] py-10 md:py-14">
         <div className="mx-auto max-w-4xl">
           <h2 className="text-3xl font-extrabold text-[#3b2b0f]">
-            Certified, Experienced, and Straightforward About It
+            Experienced, Accountable, and Straightforward About It
           </h2>
           <p className="mt-4 text-sm leading-7 text-[#7e6b45] md:text-base">
             Appliance repair isn&apos;t a licensed trade in Ontario, which means anyone can
-            advertise as a repair technician. That&apos;s why we put our certification, our five
-            years of hands-on experience, and our guarantees in writing. Here&apos;s what you can
+            advertise as a repair technician. That&apos;s why we put our five years of hands-on
+            experience, our pricing and our warranty in writing. Here&apos;s what you can
             expect when you book with us:
           </p>
           <ul className="mt-5 grid gap-3 sm:grid-cols-2">
             {[
               [
-                "Certified technician",
-                "Your appliance is diagnosed and repaired by a certified appliance technician with five years of daily repair experience.",
+                "Experienced technician",
+                "Your appliance is diagnosed and repaired by our owner, who has five years of daily appliance repair experience.",
               ],
               [
                 "Clear quote before repair",

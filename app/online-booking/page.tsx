@@ -25,7 +25,7 @@ const steps = [
   },
   {
     title: "Diagnosis and repair",
-    body: "A certified technician diagnoses the problem and gives you a clear quote before any repair work begins.",
+    body: "An experienced technician diagnoses the problem and gives you a clear quote before any repair work begins.",
   },
 ];
 

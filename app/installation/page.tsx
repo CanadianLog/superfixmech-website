@@ -24,7 +24,7 @@ const summaryByInstallation: Record<string, string> = {
 export const metadata: Metadata = {
   title: "Appliance Installation Ottawa | SuperFix Mechanical",
   description:
-    "Professional appliance installation in Ottawa for washers, dryers, dishwashers, range hoods, and OTR microwaves. A certified technician, with same-day appointments often available.",
+    "Professional appliance installation in Ottawa for washers, dryers, dishwashers, range hoods, and OTR microwaves. An experienced technician, with same-day appointments often available.",
 };
 
 export default function InstallationPage() {
