@@ -13,14 +13,14 @@ import { serviceAreaPages } from "@/lib/service-areas";
 import { company, servicePages } from "@/lib/site-data";
 
 const mediaByService: Record<string, string> = {
-  "fridge-repair": "/appliance-photos/fridge.png",
-  "dishwasher-repair": "/appliance-photos/dishwasher.png",
-  "cooktop-repair": "/appliance-photos/cooktop.png",
-  "range-hood-repair": "/appliance-photos/range-hood.png",
-  "washer-repair": "/appliance-photos/washer.png",
-  "dryer-repair": "/appliance-photos/dryer.png",
-  "microwave-repair": "/appliance-photos/microwave.png",
-  "oven-repair": "/appliance-photos/oven.png",
+  "fridge-repair": "/service-photos/fridge-repair.jpg",
+  "dishwasher-repair": "/service-photos/dishwasher-repair.jpg",
+  "cooktop-repair": "/service-photos/cooktop-repair.jpg",
+  "range-hood-repair": "/service-photos/range-hood-repair.jpg",
+  "washer-repair": "/service-photos/washer-repair.jpg",
+  "dryer-repair": "/service-photos/dryer-repair.jpg",
+  "microwave-repair": "/service-photos/microwave-repair.jpg",
+  "oven-repair": "/service-photos/oven-repair.jpg",
 };
 
 const values = [
@@ -137,7 +137,7 @@ export function HomeSections() {
                   width={900}
                   height={900}
                   sizes="(min-width: 1280px) 22vw, (min-width: 640px) 45vw, 30vw"
-                  className="h-full w-full object-contain drop-shadow-[0_10px_10px_rgba(59,43,15,0.18)] transition-transform duration-300 group-hover:scale-105 sm:drop-shadow-[0_18px_18px_rgba(59,43,15,0.18)]"
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
               </div>
               <div className="flex flex-1 flex-col items-center justify-center px-1.5 py-2 text-center sm:items-start sm:space-y-3 sm:p-5 sm:text-left">

@@ -16,14 +16,14 @@ export const metadata: Metadata = {
 };
 
 const mediaByService: Record<string, string> = {
-  "fridge-repair": "/appliance-photos/fridge.png",
-  "dishwasher-repair": "/appliance-photos/dishwasher.png",
-  "cooktop-repair": "/appliance-photos/cooktop.png",
-  "range-hood-repair": "/appliance-photos/range-hood.png",
-  "washer-repair": "/appliance-photos/washer.png",
-  "dryer-repair": "/appliance-photos/dryer.png",
-  "microwave-repair": "/appliance-photos/microwave.png",
-  "oven-repair": "/appliance-photos/oven.png",
+  "fridge-repair": "/service-photos/fridge-repair.jpg",
+  "dishwasher-repair": "/service-photos/dishwasher-repair.jpg",
+  "cooktop-repair": "/service-photos/cooktop-repair.jpg",
+  "range-hood-repair": "/service-photos/range-hood-repair.jpg",
+  "washer-repair": "/service-photos/washer-repair.jpg",
+  "dryer-repair": "/service-photos/dryer-repair.jpg",
+  "microwave-repair": "/service-photos/microwave-repair.jpg",
+  "oven-repair": "/service-photos/oven-repair.jpg",
 };
 
 export default function RepairPage() {

@@ -66,7 +66,7 @@ export function PageHero({
     return (
       <section className="relative overflow-hidden bg-[#5f4714]">
         <div className="absolute inset-0 opacity-35">
-          <Image src="/stock/banner-generic.jpg" alt="" fill className="object-cover" priority />
+          <Image src="/service-photos/range-hood-installation.jpg" alt="" fill className="object-cover" priority />
         </div>
         <Container className="relative z-10 py-16 text-center text-white md:py-24">
           <h1 className="text-3xl font-extrabold tracking-tight md:text-5xl">{title}</h1>

@@ -45,7 +45,7 @@ export function ServiceDetail({
   bulletsHeading = "Common issues we can help with:",
   faq,
   faqTitle,
-  heroImage = "/stock/technician.jpg",
+  heroImage = "/service-photos/otr-microwave-installation.jpg",
   path,
   parent,
   serviceType,

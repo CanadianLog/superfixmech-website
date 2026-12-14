@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/repair",
     "/installation",
     "/dishwasher-microwave-installation",
+    "/our-work",
     "/blog",
     "/warranty",
     "/refund-policy",

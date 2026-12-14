@@ -73,6 +73,7 @@ export function SiteFooter() {
             <ul className="space-y-2.5 text-sm text-[#5f4714]">
               <li><Link className="hover:underline" href="/about">About</Link></li>
               <li><Link className="hover:underline" href="/blog">Blog</Link></li>
+              <li><Link className="hover:underline" href="/our-work">Our Work</Link></li>
               {serviceAreaPages.map((area) => (
                 <li key={area.slug}>
                   <Link className="hover:underline" href={`/service-areas/${area.slug}`}>

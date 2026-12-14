@@ -22,7 +22,7 @@ export default function AboutPage() {
       <JsonLd data={breadcrumbSchema([{ name: "About", path: "/about" }])} />
       <section className="relative overflow-hidden bg-[#5f4714]">
         <div className="absolute inset-0 opacity-35">
-          <Image src="/stock/banner-generic.jpg" alt="" fill className="object-cover" />
+          <Image src="/service-photos/range-hood-installation.jpg" alt="" fill className="object-cover" />
         </div>
         <Container className="relative z-10 py-14 text-center text-white md:py-16">
           <h1 className="text-3xl font-extrabold md:text-5xl">
@@ -60,8 +60,8 @@ export default function AboutPage() {
           </article>
           <div className="surface overflow-hidden p-0">
             <Image
-              src="/stock/van.jpg"
-              alt="SuperFix Mechanical service van, Ottawa appliance repair"
+              src="/service-photos/otr-microwave-installation.jpg"
+              alt="Over-the-range microwave installed by SuperFix Mechanical in an Ottawa kitchen"
               width={1400}
               height={933}
               className="h-full w-full object-cover"
