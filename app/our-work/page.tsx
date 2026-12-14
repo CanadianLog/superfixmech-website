@@ -33,7 +33,7 @@ const jobs = [
     href: "/repair/cooktop-repair",
   },
   {
-    photo: "/service-photos/fridge-repair.jpg",
+    photo: "/service-photos/fridge-evaporator-service.jpg",
     title: "Fridge repair",
     text: "The freezer's back panel removed to get at the frosted-up evaporator coils.",
     href: "/repair/fridge-repair",
@@ -51,7 +51,7 @@ const jobs = [
     href: "/repair/washer-repair",
   },
   {
-    photo: "/service-photos/dryer-repair.jpg",
+    photo: "/service-photos/dryer-heater-test.jpg",
     title: "Dryer repair",
     text: "The dryer's back panel removed to test the heating parts.",
     href: "/repair/dryer-repair",

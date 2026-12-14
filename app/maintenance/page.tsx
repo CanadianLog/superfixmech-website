@@ -22,7 +22,7 @@ export default function MaintenancePage() {
       <Section>
         <div className="mb-8 overflow-hidden rounded-2xl border border-[#f1dfab]">
           <Image
-            src="/service-photos/fridge-repair.jpg"
+            src="/service-photos/fridge-evaporator-service.jpg"
             alt="Fridge evaporator coils exposed during a service visit"
             width={1400}
             height={933}
