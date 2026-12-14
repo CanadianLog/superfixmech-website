@@ -84,7 +84,7 @@ const baseArticles: Article[] = [
           "You smell a burning or chemical odour, or hear loud buzzing.",
         ],
         paragraphs: [
-          "Sealed-system work (refrigerant, compressor, evaporator) requires certified tools and training. If any of the signs above apply, book a diagnostic so a technician can pinpoint the failed part before your food spoils.",
+          "If any of the signs above apply, book a diagnostic so a technician can pinpoint the failed part before your food spoils. Most of these are fan, defrost or control faults we repair the same visit. Sealed-system work (refrigerant, compressor, evaporator) needs a licensed refrigeration specialist; we do not do it, and we will tell you if that is what the diagnosis shows.",
         ],
       },
     ],
