@@ -1,6 +1,3 @@
-"use client";
-
-import { useState } from "react";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Card } from "@/components/ui/card";
 import { Section } from "@/components/ui/section";
@@ -16,9 +13,11 @@ type FaqListProps = {
 const getDiyAnswer = (question: string) =>
   `For "${question.replace(/\?$/, "")}", start with safe basics: check power and settings, inspect visible filters or vents, and reset the appliance if your model supports it. If the issue continues or involves electrical, gas, or water leakage risks, book professional service to avoid further damage.`;
 
+/**
+ * Every answer is shown in full, not folded away. Search engines and AI assistants
+ * often skip text that is hidden until a click, so a folded answer may never be quoted.
+ */
 export function FaqList({ title = "DIY Fixes for Common Problems", items }: FaqListProps) {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-
   const normalized = items.map((item) =>
     typeof item === "string" ? { question: item, answer: getDiyAnswer(item) } : item,
   );
@@ -31,24 +30,11 @@ export function FaqList({ title = "DIY Fixes for Common Problems", items }: FaqL
       </h2>
       <Card className="p-0">
         {normalized.map((item, index) => (
-          <div key={item.question} className="border-b border-[#f1dfab] last:border-0">
-            <button
-              type="button"
-              onClick={() => setOpenIndex((prev) => (prev === index ? null : index))}
-              className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left"
-              aria-expanded={openIndex === index}
-            >
-              <p className="text-sm font-semibold text-[#5f4714]">
-                {index + 1}. {item.question}
-              </p>
-              <span className="text-xl leading-none text-[#7a5d1f]">
-                {openIndex === index ? "-" : "+"}
-              </span>
-            </button>
-            {/* Always in the HTML so search engines can read every answer; hidden until opened. */}
-            <div className="px-4 pb-4" hidden={openIndex !== index}>
-              <p className="text-sm leading-7 text-[#7e6b45]">{item.answer}</p>
-            </div>
+          <div key={item.question} className="border-b border-[#f1dfab] px-4 py-4 last:border-0">
+            <h3 className="text-sm font-semibold text-[#5f4714]">
+              {index + 1}. {item.question}
+            </h3>
+            <p className="mt-2 text-sm leading-7 text-[#7e6b45]">{item.answer}</p>
           </div>
         ))}
       </Card>

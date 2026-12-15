@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { BrandStrip } from "@/components/layout/brand-strip";
 import { CtaBand } from "@/components/sections/cta-band";
+import { FaqList } from "@/components/sections/faq-list";
 import { PageHero } from "@/components/sections/page-hero";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -95,6 +96,38 @@ const serviceAreas: Record<string, string[]> = {
 const areaPageByName: Record<string, string> = Object.fromEntries(
   serviceAreaPages.map((area) => [area.name, area.slug]),
 );
+
+const areaNames = serviceAreaPages.map((area) => area.name);
+
+/** Plain answers to the questions people ask search engines and AI assistants about appliance repair in Ottawa. */
+const homeFaq = [
+  {
+    question: "How much does appliance repair cost in Ottawa?",
+    answer: `Every repair visit starts with a $${company.diagnosticFee} plus tax diagnostic fee. The technician finds the fault and quotes the repair before any work begins, so you decide whether to go ahead.`,
+  },
+  {
+    question: "Do you offer same-day appliance repair in Ottawa?",
+    answer: `Yes. We answer ${company.hours.label.toLowerCase()}, and same-day visits are available across Ottawa, subject to availability. Book online or call ${company.phone}.`,
+  },
+  {
+    question: "Do your repairs come with a warranty?",
+    answer: "Yes. Completed repairs carry a 30-day warranty on parts and labour.",
+  },
+  {
+    question: "Which appliances and brands do you repair?",
+    answer:
+      "We repair fridges, washers, dryers, dishwashers, electric ovens, ranges and cooktops, range hoods and over-the-range microwaves. We work on Samsung, LG, Whirlpool, GE, Frigidaire, KitchenAid, Maytag, Kenmore, Bosch and Electrolux, along with most other major brands sold in Canada. We do not repair gas appliances.",
+  },
+  {
+    question: "Do you install appliances?",
+    answer:
+      "Yes. We install dishwashers, washers, dryers, range hoods and over-the-range microwaves in Ottawa homes, condos and rental units.",
+  },
+  {
+    question: "Which areas do you serve?",
+    answer: `We serve Ottawa and nearby communities, including ${areaNames.slice(0, -1).join(", ")} and ${areaNames[areaNames.length - 1]}.`,
+  },
+];
 
 export function HomeSections() {
   return (
@@ -243,6 +276,8 @@ export function HomeSections() {
         <GoogleReviews />
         <HomestarsReviews />
       </Section>
+
+      <FaqList title="Appliance Repair in Ottawa: Common Questions" items={homeFaq} />
 
       <Section className="bg-[#f4c542] py-9 text-[#2f2512] md:py-16">
         <div className="mx-auto max-w-3xl text-center">
