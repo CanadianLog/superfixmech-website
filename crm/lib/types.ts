@@ -50,6 +50,7 @@ export const JOB_STATUSES = [
 export type JobStatus = (typeof JOB_STATUSES)[number];
 
 export type Job = {
+  reminder_sent_for?: string | null;
   id: number;
   number: number;
   customer_id: number;

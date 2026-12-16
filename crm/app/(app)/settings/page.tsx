@@ -8,6 +8,7 @@ import { Card, Field, PageHeader } from "@/components/ui";
 import { ActionForm, SubmitButton } from "@/components/forms";
 import { QuickBooksCard } from "@/components/quickbooks-card";
 import { HelcimCard } from "@/components/helcim-card";
+import { ReminderSettingsCard } from "@/components/reminder-settings";
 import { AddressSearchCard, MessagingCard, ReviewCard, WebsiteCard } from "@/components/messaging-cards";
 
 export const metadata = { title: "Settings" };
@@ -38,6 +39,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
         {[
           ["#company", "Company & tax"],
           ["#messaging", "Texts & email"],
+          ["#reminders", "Appointment reminders"],
           ["#reviews", "Google review requests"],
           ["#address-search", "Address search"],
           ["#website", "Your website"],
@@ -79,6 +81,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
       </ActionForm>
 
       <MessagingCard s={s} />
+      <ReminderSettingsCard s={s} />
       <ReviewCard s={s} />
       <AddressSearchCard s={s} fromEnv={!!process.env.GOOGLE_MAPS_API_KEY} />
       <WebsiteCard s={s} origin={origin} placeQuery={place_q?.slice(0, 120)} />
