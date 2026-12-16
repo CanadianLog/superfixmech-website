@@ -2,6 +2,7 @@ import "server-only";
 import { get, getSettings } from "./db";
 import { getAddress, getCustomer, getInvoice, invoicePayments, invoiceWork, lineItems, rateFor } from "./data";
 import { helcimOnline } from "./helcim";
+import { invoicePhotos } from "./photos";
 import { addressLine, computeTotals, customerName, fmtDate, lineTotal, money, taxLabel } from "./format";
 
 /**
@@ -102,6 +103,19 @@ export function documentEmailHtml(opts: {
       </td></tr>`
     : "";
 
+  const photos = opts.kind === "invoice" ? invoicePhotos(inv.id, true) : [];
+  const photoBlock = photos.length
+    ? `<tr><td style="padding:16px 28px 0">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:${MUTED};margin-bottom:6px">Photos</div>
+        ${photos
+          .map(
+            (p) =>
+              `<a href="${esc(opts.origin)}/p/photo/${p.token}.jpg" style="display:inline-block;margin:0 6px 6px 0"><img src="${esc(opts.origin)}/p/photo/${p.token}.jpg" width="160" height="160" alt="Job photo" style="display:block;width:160px;height:160px;object-fit:cover;border-radius:8px;border:1px solid ${LINE}"></a>`,
+          )
+          .join("")}
+      </td></tr>`
+    : "";
+
   const receiptBanner =
     opts.kind === "receipt" && payment
       ? `<tr><td style="padding:0 28px 8px">
@@ -189,6 +203,7 @@ export function documentEmailHtml(opts: {
             <td align="right" style="padding:10px 12px;font-size:15px;font-weight:700;color:${INK};white-space:nowrap">${money(balance)}</td></tr>
           </table>
         </td></tr>
+        ${photoBlock}
         ${inv.notes ? `<tr><td style="padding:16px 28px 0;font-size:13px;line-height:19px;color:${MUTED};white-space:pre-line">${esc(inv.notes)}</td></tr>` : ""}
         <tr><td style="padding:16px 28px 24px;font-size:13px;line-height:19px;color:${MUTED}">
           ${balance > 0 ? (payOnline ? `Pay by card online with the button below, or e-transfer to ${esc(s.company_email)}.<br><br>` : `Payment options: e-transfer to ${esc(s.company_email)}, or call ${esc(s.company_phone)} to pay by card.<br><br>`) : ""}

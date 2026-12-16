@@ -1848,3 +1848,44 @@ export async function saveReminderSettings(_: FormState, fd: FormData): Promise<
   revalidatePath("/", "layout");
   return { ok: fd.get("reminder_auto") ? `Saved. Reminders go out automatically the day before at ${hour % 12 === 0 ? 12 : hour % 12} ${hour >= 12 ? "PM" : "AM"}.` : "Saved. Automatic reminders are off; you can still send one from any job." };
 }
+
+/* ---------- invoice photos ---------- */
+
+async function photoAccess(invoiceId: number) {
+  const user = await requireUser();
+  const inv = get<{ job_id: number | null }>("SELECT job_id FROM invoices WHERE id = ?", invoiceId);
+  if (!inv) return null;
+  if (!isOffice(user) && !(inv.job_id && canTouchJob(user, inv.job_id))) return null;
+  return user;
+}
+
+export async function uploadInvoicePhotos(_: FormState, fd: FormData): Promise<FormState> {
+  const invoiceId = num(fd, "invoice_id")!;
+  const user = await photoAccess(invoiceId);
+  if (!user) return { error: "Not allowed." };
+  const files = fd.getAll("photos").filter((f): f is File => f instanceof File && f.size > 0);
+  if (!files.length) return { error: "Choose one or more photos first." };
+  const { saveInvoicePhotos } = await import("./photos");
+  const shared = !!fd.get("shared");
+  const r = await saveInvoicePhotos(invoiceId, files, shared, user.id);
+  revalidatePath("/", "layout");
+  if (!r.saved) return { error: `No photos added. ${r.skipped.join("; ")}` };
+  return { ok: `Added ${r.saved} photo${r.saved === 1 ? "" : "s"}${shared ? ", shown to the customer" : ", kept private"}.${r.skipped.length ? ` Skipped: ${r.skipped.join("; ")}.` : ""}` };
+}
+
+export async function setPhotoShared(fd: FormData) {
+  const id = num(fd, "id")!;
+  const p = get<{ invoice_id: number }>("SELECT invoice_id FROM invoice_photos WHERE id = ?", id);
+  if (!p || !(await photoAccess(p.invoice_id))) return;
+  run("UPDATE invoice_photos SET shared = ? WHERE id = ?", fd.get("shared") === "1" ? 1 : 0, id);
+  revalidatePath("/", "layout");
+}
+
+export async function deleteInvoicePhoto(fd: FormData) {
+  const id = num(fd, "id")!;
+  const p = get<{ invoice_id: number }>("SELECT invoice_id FROM invoice_photos WHERE id = ?", id);
+  if (!p || !(await photoAccess(p.invoice_id))) return;
+  const { deletePhotoRecord } = await import("./photos");
+  deletePhotoRecord(id);
+  revalidatePath("/", "layout");
+}

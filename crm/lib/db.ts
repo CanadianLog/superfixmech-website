@@ -211,6 +211,20 @@ CREATE TABLE IF NOT EXISTS sms_inbound (
   created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
 );
 
+-- Photos attached to invoices; shared = 1 shows them to the customer.
+CREATE TABLE IF NOT EXISTS invoice_photos (
+  id INTEGER PRIMARY KEY,
+  invoice_id INTEGER NOT NULL REFERENCES invoices(id) ON DELETE CASCADE,
+  token TEXT NOT NULL UNIQUE,
+  filename TEXT NOT NULL,
+  caption TEXT NOT NULL DEFAULT '',
+  shared INTEGER NOT NULL DEFAULT 1,
+  bytes INTEGER NOT NULL DEFAULT 0,
+  uploaded_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+);
+CREATE INDEX IF NOT EXISTS invoice_photos_invoice ON invoice_photos(invoice_id);
+
 CREATE TABLE IF NOT EXISTS prospects (
   id INTEGER PRIMARY KEY,
   company TEXT NOT NULL DEFAULT '',
