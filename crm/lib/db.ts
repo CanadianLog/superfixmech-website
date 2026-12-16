@@ -314,6 +314,10 @@ const DEFAULT_SETTINGS: Record<string, string> = {
   tpl_receipt_sms: "Hi {first_name}, we received your {method} payment of {amount} for invoice #{invoice_number}. Thank you! Your receipt: {link}",
   tpl_receipt_email: "Hi {first_name},\n\nThank you! We received your {method} payment of {amount} for invoice #{invoice_number}.\n\nYour receipt: {link}\n\n{company}\n{phone}",
   tpl_review_sms: "Hi {first_name}, thank you for choosing {company}! If you were happy with our service, would you mind leaving a quick Google review? It really helps our small business: {review_link} Reply STOP to opt out.",
+  reminder_auto: "0",
+  reminder_hour: "10",
+  tpl_reminder_sms: "This is {company} confirming your appointment {when} at {address} for your {appliance}. Reply here if you need to change the time.",
+  tpl_reminder_email: "Hi {first_name},\n\nThis is {company} confirming your appointment {when} at {address} for your {appliance}.\n\nIf you need to change the time, just reply to this email or call us at {phone}.\n\n{company}",
   tpl_review_email: "Hi {first_name},\n\nThank you for choosing {company}! If you were happy with our service, would you mind leaving us a quick Google review? It only takes a minute and really helps a small local business:\n{review_link}\n\nThank you,\n{company}",
 };
 
@@ -321,6 +325,7 @@ const DEFAULT_SETTINGS: Record<string, string> = {
 const MIGRATIONS: [table: string, column: string, definition: string][] = [
   ["customers", "helcim_customer_code", "TEXT NOT NULL DEFAULT ''"],
   ["users", "calendar_token", "TEXT NOT NULL DEFAULT ''"],
+  ["jobs", "reminder_sent_for", "TEXT"],
   ["users", "busy_calendar_url", "TEXT NOT NULL DEFAULT ''"],
   ["jobs", "tax_rate", "REAL"],
   ["estimates", "tax_rate", "REAL"],

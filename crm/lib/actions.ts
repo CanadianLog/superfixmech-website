@@ -1805,3 +1805,46 @@ export async function saveMyBusyCalendar(_: FormState, fd: FormData): Promise<Fo
   revalidatePath("/", "layout");
   return { ok: `${r.message} They now show as grey busy blocks on the schedule.` };
 }
+
+/* ---------- appointment reminders ---------- */
+
+export async function sendJobReminder(_: FormState, fd: FormData): Promise<FormState> {
+  const user = await requireUser();
+  const jobId = num(fd, "job_id")!;
+  if (!canTouchJob(user, jobId)) return { error: "Not allowed." };
+  const rem = await import("./reminders");
+  const preview = rem.reminderPreview(jobId);
+  if (!preview) return { error: "Schedule this job first, then send the reminder." };
+  const c = get<{ phone: string; email: string }>("SELECT c.phone, c.email FROM jobs j JOIN customers c ON c.id = j.customer_id WHERE j.id = ?", jobId)!;
+  const want = (["sms", "email"] as const).filter((ch) => fd.get(ch));
+  if (!want.length) return { error: "Choose text, email or both." };
+  const s = getSettings();
+  const direct = want.filter((ch) => (ch === "sms" ? msg.smsConfigured(s) : msg.emailConfigured(s)));
+  const links: { label: string; href: string }[] = [];
+  for (const ch of want.filter((x) => !direct.includes(x))) {
+    if (ch === "sms" && c.phone) links.push({ label: "Text reminder from my phone", href: `sms:${msg.toE164(c.phone) ?? c.phone}?&body=${encodeURIComponent(preview.sms)}` });
+    if (ch === "email" && c.email) links.push({ label: "Email reminder from my email app", href: `mailto:${c.email}?subject=${encodeURIComponent(preview.subject)}&body=${encodeURIComponent(preview.email)}` });
+  }
+  const r = direct.length ? await rem.sendReminder(jobId, direct) : { sent: [], problems: [] as string[] };
+  if (links.length && !r.sent.length) {
+    // Sent from the phone: count it as reminded so the automatic one doesn't repeat it.
+    run("UPDATE jobs SET reminder_sent_for = scheduled_start WHERE id = ?", jobId);
+    logActivity({ customerId: get<{ customer_id: number }>("SELECT customer_id FROM jobs WHERE id = ?", jobId)?.customer_id, jobId, userId: user.id, kind: "message", body: `Appointment reminder opened on ${user.name}'s phone` });
+  }
+  revalidatePath(`/jobs/${jobId}`);
+  if (!r.sent.length && !links.length) return { error: `Reminder not sent: ${r.problems.join("; ") || "nothing to send to"}.` };
+  return {
+    ok: [r.sent.length && `Reminder ${r.sent.join(" and ")}.`, links.length && "Tap below to send it yourself (automatic sending isn't set up for that yet).", r.problems.length && `Not sent: ${r.problems.join("; ")}.`].filter(Boolean).join(" "),
+    links,
+  };
+}
+
+export async function saveReminderSettings(_: FormState, fd: FormData): Promise<FormState> {
+  await requireUser(["admin"]);
+  const hour = Math.min(20, Math.max(9, Number(str(fd, "reminder_hour")) || 10));
+  run("UPDATE settings SET value = ? WHERE key = 'reminder_auto'", fd.get("reminder_auto") ? "1" : "0");
+  run("UPDATE settings SET value = ? WHERE key = 'reminder_hour'", String(hour));
+  for (const k of ["tpl_reminder_sms", "tpl_reminder_email"]) if (str(fd, k)) run("UPDATE settings SET value = ? WHERE key = ?", str(fd, k).slice(0, 2000), k);
+  revalidatePath("/", "layout");
+  return { ok: fd.get("reminder_auto") ? `Saved. Reminders go out automatically the day before at ${hour % 12 === 0 ? 12 : hour % 12} ${hour >= 12 ? "PM" : "AM"}.` : "Saved. Automatic reminders are off; you can still send one from any job." };
+}
