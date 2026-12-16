@@ -23,6 +23,7 @@ export const company = {
     "https://maps.google.com/?cid=7860337456778361550",
     "https://www.facebook.com/profile.php?id=61592087580776",
     "https://www.instagram.com/superfixmechanical/",
+    "https://homestars.com/profile/superfix-mechanical-inc",
   ],
 };
 
@@ -38,7 +39,7 @@ export const ogImage = {
 };
 
 /** Update when site content meaningfully changes; used for sitemap lastmod. */
-export const siteLastUpdated = "2026-11-15";
+export const siteLastUpdated = "2026-12-15";
 
 export const mainNav = [
   { href: "/", label: "Home" },
