@@ -13,6 +13,7 @@ import { qboConfig } from "@/lib/quickbooks";
 import { Card, Field, PageHeader, StatusBadge } from "@/components/ui";
 import { ActionForm, ConfirmButton, CopyButton, SubmitButton } from "@/components/forms";
 import { LineItemsEditor } from "@/components/line-items-editor";
+import { InvoicePhotosCard } from "@/components/invoice-photos";
 
 export default async function InvoicePage({ params }: { params: Promise<{ id: string }> }) {
   const user = await requireUser(["admin", "dispatcher"]);
@@ -72,6 +73,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
             </Card>
             {!locked && <div className="flex justify-end"><SubmitButton>Save invoice</SubmitButton></div>}
           </ActionForm>
+          <div className="mt-6"><InvoicePhotosCard invoiceId={inv.id} locked={locked} /></div>
         </div>
 
         <div className="space-y-6">

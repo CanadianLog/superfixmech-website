@@ -5,6 +5,7 @@ import { fmtDate, money } from "@/lib/format";
 import { DocumentView } from "@/components/document";
 import { PrintButton } from "@/components/forms";
 import { CardPayButton } from "@/components/card-pay";
+import { SharedPhotos } from "@/components/invoice-photos";
 import { helcimOnline } from "@/lib/helcim";
 
 export const dynamic = "force-dynamic";
@@ -57,6 +58,7 @@ export default async function InvoicePortal({ params }: { params: Promise<{ toke
           <p className="text-xs text-stone-500">Secure payment by Helcim. Visa, Mastercard and Amex accepted.</p>
         </div>
       )}
+      <SharedPhotos invoiceId={inv.id} />
       {inv.notes && <p className="mt-8 whitespace-pre-line text-sm text-stone-600">{inv.notes}</p>}
       <div className="no-print mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-stone-200 pt-6 text-sm text-stone-500">
         <span>{inv.balance_cents > 0 ? (payOnline ? `Other payment options: e-transfer to ${s.company_email}, or call ${s.company_phone}.` : `Payment options: e-transfer to ${s.company_email}, or call ${s.company_phone} to pay by card.`) : `Questions? Call ${s.company_phone}.`}</span>

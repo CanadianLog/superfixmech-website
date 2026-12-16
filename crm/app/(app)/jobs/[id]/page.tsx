@@ -14,6 +14,7 @@ import { LineItemsEditor } from "@/components/line-items-editor";
 import { Timeline } from "@/components/timeline";
 import { ApplianceSelect } from "@/components/job-form";
 import { ReminderCard } from "@/components/reminder-card";
+import { InvoicePhotosCard } from "@/components/invoice-photos";
 import type { JobStatus } from "@/lib/types";
 
 const NEXT_STEP: Partial<Record<JobStatus, { status: JobStatus; label: string }>> = {
@@ -134,6 +135,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
             </div>
           )}
 
+          {invoice && <InvoicePhotosCard invoiceId={invoice.id} locked={invoice.display_status === "void"} />}
           <Card title="Appliance">
             <form action={saveTechNotes} className="grid gap-3 sm:grid-cols-4">
               <input type="hidden" name="id" value={job.id} />
