@@ -2,6 +2,8 @@ import { NextResponse, type NextRequest } from "next/server";
 import { get, getSettings, nextNumber, run, tx } from "@/lib/db";
 import { corsHeaders, isAllowedOrigin } from "@/lib/public-api";
 import { emailConfigured, queueMessage } from "@/lib/messaging";
+import { todayIn } from "@/lib/format";
+import { timeZone } from "@/lib/data";
 
 /**
  * Public endpoint for website booking forms.
@@ -19,11 +21,28 @@ function rateLimited(ip: string): boolean {
 }
 
 export function OPTIONS(req: NextRequest) {
-  return new NextResponse(null, { status: 204, headers: corsHeaders(req, "POST, OPTIONS") });
+  return new NextResponse(null, { status: 204, headers: corsHeaders(req, "GET, POST, OPTIONS") });
+}
+
+/** First day customers can ask for, while bookings are paused ("" when they're open). */
+function earliestDate(): string {
+  const e = getSettings().booking_earliest_date || "";
+  return /^\d{4}-\d{2}-\d{2}$/.test(e) && e > todayIn(timeZone()) ? e : "";
+}
+
+function longDate(d: string) {
+  const [y, m, day] = d.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, day)).toLocaleDateString("en-CA", { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+}
+
+/** The website form asks this so it can block earlier dates. */
+export function GET(req: NextRequest) {
+  const e = earliestDate();
+  return NextResponse.json({ earliest_date: e, message: e ? `We're booking appointments from ${longDate(e)}.` : "" }, { headers: { ...corsHeaders(req, "GET, POST, OPTIONS"), "Cache-Control": "no-store" } });
 }
 
 export async function POST(req: NextRequest) {
-  const CORS = corsHeaders(req, "POST, OPTIONS");
+  const CORS = corsHeaders(req, "GET, POST, OPTIONS");
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "local";
   if (rateLimited(ip)) return NextResponse.json({ error: "Too many requests" }, { status: 429, headers: CORS });
 
@@ -58,6 +77,16 @@ export async function POST(req: NextRequest) {
   const email = f("email", 200);
   if (!(first || last) || !(phone || email)) {
     return NextResponse.json({ error: "Name and a phone number or email are required" }, { status: 422, headers: CORS });
+  }
+
+  // Bookings paused until a date: the preferred day must be on or after it.
+  const earliest = earliestDate();
+  const wanted = f("preferred_date", 20);
+  if (earliest && (!/^\d{4}-\d{2}-\d{2}$/.test(wanted) || wanted < earliest)) {
+    return NextResponse.json(
+      { error: `We're booking appointments from ${longDate(earliest)}. Please choose a preferred day on or after that, or call us` },
+      { status: 422, headers: CORS },
+    );
   }
 
   const digits = phone.replace(/\D/g, "");

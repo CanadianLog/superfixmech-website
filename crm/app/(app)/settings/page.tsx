@@ -3,7 +3,7 @@ import { requireUser } from "@/lib/auth";
 import { get, getSettings } from "@/lib/db";
 import { appOrigin } from "@/lib/origin";
 import { TAX_OPTIONS } from "@/lib/format";
-import { loadDemoData, rotateBookingKey, saveSettings } from "@/lib/actions";
+import { loadDemoData, rotateBookingKey, saveBookingWindow, saveSettings } from "@/lib/actions";
 import { Card, Field, PageHeader } from "@/components/ui";
 import { ActionForm, SubmitButton } from "@/components/forms";
 import { QuickBooksCard } from "@/components/quickbooks-card";
@@ -87,6 +87,16 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
       <WebsiteCard s={s} origin={origin} placeQuery={place_q?.slice(0, 120)} />
       <HelcimCard s={s} origin={origin} />
       <QuickBooksCard origin={origin} status={qbo} />
+
+      <div id="booking-dates" className="scroll-mt-6" />
+      <Card title="Online booking dates" className="mt-6">
+        <ActionForm action={saveBookingWindow} className="flex flex-wrap items-end gap-3 text-sm">
+          <Field label="Don't accept website bookings before" hint="Customers can't pick an earlier day on your website's booking form. Clear it to open bookings for any day.">
+            <input className="input w-auto" type="date" name="booking_earliest_date" defaultValue={s.booking_earliest_date} />
+          </Field>
+          <SubmitButton>Save</SubmitButton>
+        </ActionForm>
+      </Card>
 
       <div id="booking" className="scroll-mt-6" />
       <Card title="Website booking requests (other tools)" className="mt-6">
