@@ -278,6 +278,7 @@ const DEFAULT_SETTINGS: Record<string, string> = {
   helcim_api_token: "",
   helcim_online: "1",
   sms_forward_to: "",
+  booking_earliest_date: "2027-01-05",
   // QuickBooks Online
   qbo_client_id: "",
   qbo_client_secret: "",

@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { brandNames, company, crmUrl } from "@/lib/site-data";
 
@@ -29,6 +29,14 @@ function todayLocal() {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
+/** Used until the CRM answers; the CRM's own setting (Settings → Online booking dates) wins. */
+const BOOKINGS_OPEN_FROM = "2027-01-05";
+
+function longDate(d: string) {
+  const [y, m, day] = d.split("-").map(Number);
+  return new Date(y, m - 1, day).toLocaleDateString("en-CA", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+}
+
 type Gtag = (...args: unknown[]) => void;
 
 /** Booking request form. Each submission lands in the SuperFix CRM as an unscheduled job. */
@@ -37,6 +45,19 @@ export function BookingRequestForm({ compact = false }: { compact?: boolean }) {
   const [service, setService] = useState("Repair");
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
+  const [openFrom, setOpenFrom] = useState(BOOKINGS_OPEN_FROM);
+
+  useEffect(() => {
+    fetch(`${crmUrl}/api/public/booking`, { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j: { earliest_date?: string } | null) => {
+        if (j && typeof j.earliest_date === "string") setOpenFrom(j.earliest_date);
+      })
+      .catch(() => undefined);
+  }, []);
+  const today = todayLocal();
+  const paused = !!openFrom && openFrom > today;
+  const minDay = paused ? openFrom : today;
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -173,8 +194,19 @@ export function BookingRequestForm({ compact = false }: { compact?: boolean }) {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block">
-          <span className={label}>Preferred day</span>
-          <input name="preferred_date" type="date" min={todayLocal()} className={input} />
+          <span className={label}>Preferred day{paused ? " *" : ""}</span>
+          <input
+            name="preferred_date"
+            type="date"
+            min={minDay}
+            required={paused}
+            className={input}
+            onChange={(e) => {
+              const v = e.currentTarget.value;
+              e.currentTarget.setCustomValidity(v && v < minDay ? `Please choose ${longDate(minDay)} or later.` : "");
+            }}
+          />
+          {paused && <span className="mt-1 block text-xs font-semibold text-[#8a6a1f]">We&apos;re booking appointments from {longDate(openFrom)} onward.</span>}
         </label>
         <label className="block">
           <span className={label}>Preferred time</span>

@@ -1889,3 +1889,12 @@ export async function deleteInvoicePhoto(fd: FormData) {
   deletePhotoRecord(id);
   revalidatePath("/", "layout");
 }
+
+export async function saveBookingWindow(_: FormState, fd: FormData): Promise<FormState> {
+  await requireUser(["admin"]);
+  const d = str(fd, "booking_earliest_date");
+  if (d && !/^\d{4}-\d{2}-\d{2}$/.test(d)) return { error: "Pick a date." };
+  run("INSERT INTO settings (key, value) VALUES ('booking_earliest_date', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value", d);
+  revalidatePath("/settings");
+  return { ok: d && d > today() ? `Saved. Website bookings start ${d}; earlier days can't be picked.` : "Saved. Website bookings are open for any day." };
+}
